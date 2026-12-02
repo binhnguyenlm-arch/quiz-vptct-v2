@@ -5,3 +5,19 @@ export const workStates:Record<string,string>={planned:'Chưa thực hiện',act
 export function vietnamDate(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
 export function workPeriod(mode:string,date:string){const d=new Date(date+'T12:00:00Z');if(!Number.isFinite(d.getTime()))return {from:'',to:''};if(mode==='month'){d.setUTCDate(1);const from=d.toISOString().slice(0,10);d.setUTCMonth(d.getUTCMonth()+1);d.setUTCDate(0);return {from,to:d.toISOString().slice(0,10)};}d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);const from=d.toISOString().slice(0,10);d.setUTCDate(d.getUTCDate()+6);return {from,to:d.toISOString().slice(0,10)};}
 export function workDueLabel(t:WorkItem,today:string){if(t.state==='done')return '';if(!t.due_date)return 'Chưa có hạn cụ thể';if(t.due_date<today)return 'Quá hạn';if(t.due_date<=new Date(Date.parse(today+'T12:00:00Z')+2*86400000).toISOString().slice(0,10))return 'Gần hạn';return '';}
+
+// Keep command personnel in their own column in both the schedule and Word export.
+export function workPersonnel(t:WorkItem,people:WorkPerson[]){
+ const person=(id:string)=>people.find(p=>p.id===id);
+ const name=(id:string)=>person(id)?.name||'Tài khoản không còn hoạt động';
+ const assigned=[t.owner_id,t.lead_id,...t.helpers];
+ const commands=[...new Set([...(t.info.command_ids||'').split(',').filter(Boolean),...assigned.filter(id=>person(id)?.level==='command')])];
+ const commandNames=commands.map(name);
+ if(t.info.command&&!commandNames.includes(t.info.command))commandNames.push(t.info.command);
+ const execution:string[]=[];
+ if(!commands.includes(t.owner_id))execution.push(name(t.owner_id));
+ if(t.lead_id!==t.owner_id&&!commands.includes(t.lead_id))execution.push('Chủ trì: '+name(t.lead_id));
+ const helpers=t.helpers.filter(id=>!commands.includes(id)&&id!==t.owner_id&&id!==t.lead_id);
+ if(helpers.length)execution.push('Phối hợp: '+helpers.map(name).join(', '));
+ return {command:commandNames.join('\n')||'—',execution:execution.join('\n')||'—'};
+}
