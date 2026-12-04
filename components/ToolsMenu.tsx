@@ -10,8 +10,7 @@ export default function ToolsMenu(){
  <button ref={button} className={styles.trigger} aria-expanded={open} aria-controls={id} onClick={()=>setOpen(!open)}><span aria-hidden="true">▦</span> Công cụ <span aria-hidden="true">{open?'▴':'▾'}</span></button>
  <div id={id} hidden={!open} className={styles.panel}>
  <Link href="/cong-cu/bao-ban-ngay" onClick={()=>setOpen(false)}>Báo ban ngày <span aria-hidden="true">→</span></Link>
- <Link href="/cong-cu/lich-ctd-ctct" onClick={()=>setOpen(false)}>Lịch CTĐ, CTCT Văn phòng <span aria-hidden="true">→</span></Link>
- <Link href="/cong-cu/ke-hoach-cong-tac" onClick={()=>setOpen(false)}>Kế hoạch &amp; kết quả công tác <span aria-hidden="true">→</span></Link>
+ <Link href="/dang-nhap?next=%2Fcong-cu%2Flich-ctd-ctct" onClick={()=>setOpen(false)}>Kế hoạch CTĐ, CTCT <span aria-hidden="true">→</span></Link>
  <Link href="/cong-cu/tra-cuu" onClick={()=>setOpen(false)}>Tra cứu <span aria-hidden="true">→</span></Link>
  </div></div>;
 }
