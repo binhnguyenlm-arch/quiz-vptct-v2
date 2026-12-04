@@ -21,3 +21,16 @@ export function workPersonnel(t:WorkItem,people:WorkPerson[]){
  if(helpers.length)execution.push('Phối hợp: '+helpers.map(name).join(', '));
  return {command:commandNames.join('\n')||'—',execution:execution.join('\n')||'—'};
 }
+
+export function workDayLabel(date:string){
+ const d=new Date(date+'T12:00:00Z');
+ if(!Number.isFinite(d.getTime()))return date;
+ return ['CN','T.Hai','T.Ba','T.Tư','T.Năm','T.Sáu','T.Bảy'][d.getUTCDay()]+'\n'+date.slice(8,10)+'/'+date.slice(5,7);
+}
+export function groupWorkDays(rows:WorkItem[]){
+ const groups:{date:string;items:WorkItem[]}[]=[];
+ for(const item of [...rows].sort((a,b)=>a.work_date.localeCompare(b.work_date)||(a.info.time||'99:99').localeCompare(b.info.time||'99:99')||a.id.localeCompare(b.id))){
+  const last=groups.at(-1);if(last?.date===item.work_date)last.items.push(item);else groups.push({date:item.work_date,items:[item]});
+ }
+ return groups;
+}
