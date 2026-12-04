@@ -1,5 +1,5 @@
 export type WorkPerson={id:string;name:string;unit_id:string|null;level:string|null;given_name?:string;position_short?:string};
-export type WorkCategory={id:string;kind:string;name:string;code:string;color:string;active:boolean};
+export type WorkCategory={id:string;kind:string;name:string;code:string;color:string;active:boolean;system_key?:string|null};
 export type WorkItem={id:string;title:string;field_id:string;category_id:string|null;unit_id:string;owner_id:string;lead_id:string;helpers:string[];work_date:string;due_date:string|null;state:string;accepted:boolean;result:string;version:number;updated_at:string;completed_at:string|null;info:Record<string,string>};
 export const workStates:Record<string,string>={planned:'Chưa thực hiện',active:'Đang thực hiện',waiting:'Chờ phối hợp / phê duyệt',reported:'Đã báo hoàn thành',done:'Đã xác nhận hoàn thành'};
 export function vietnamDate(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
