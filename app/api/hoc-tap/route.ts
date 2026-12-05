@@ -1,3 +1,4 @@
+import {accountCookieAge} from '../../../lib/account-session';
 import {usage,requireUploads} from '../../../lib/usage-controls';
 import {NextRequest,NextResponse} from 'next/server';
 import {PDFDocument} from '../../../lib/vendor/pdf-lib';
@@ -67,7 +68,7 @@ export async function POST(req:NextRequest){
   if(typeof p.username!=='string'||! /^[a-z0-9._-]{3,50}$/.test(p.username)||typeof p.password!=='string'||p.password.length>128)throw Error('Tên đăng nhập hoặc mật khẩu không hợp lệ.');
   const auth=await sb('/auth/v1/token?grant_type=password','POST',{email:`${p.username}@vptct.internal`,password:p.password});
   const people=await table('people',`id=eq.${auth.user.id}&active=eq.true`);if(!people[0])throw Error('Tài khoản chưa được cấp quyền.');
-  const res=NextResponse.json({ok:true});res.cookies.set('learning_session',auth.access_token,{httpOnly:true,secure:req.nextUrl.protocol==='https:',sameSite:'strict',path:'/',maxAge:Math.min(auth.expires_in||3600,3600)});return res;
+  const res=NextResponse.json({ok:true});res.cookies.set('learning_session',auth.access_token,{httpOnly:true,secure:req.nextUrl.protocol==='https:',sameSite:'strict',path:'/',maxAge:accountCookieAge(auth.expires_in)});return res;
  }
  const me=await identity(req);if(!me)return NextResponse.json({error:'Vui lòng đăng nhập lại.'},{status:401});
  if(p.op==='read'||p.op==='confirm'){
