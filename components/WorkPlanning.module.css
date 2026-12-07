@@ -17,3 +17,8 @@
 @media(max-width:900px){.tabs button>span{display:grid}.tabs button{gap:10px;padding:18px 12px}.tabs b{font-size:15px}.tabs small{font-size:12px}.tabs button>span{width:36px;height:40px;font-size:22px}.hero{padding:30px}}
 @media(max-width:600px){.hero{min-height:190px;padding:27px 22px}.hero h1{max-width:100%;font-size:28px;line-height:1.25;margin:14px 0}.hero p{max-width:100%;font-size:14px}.hero small{font-size:9px;letter-spacing:.1em}.hero:after{width:75%;right:-17%;opacity:.17}.tabs{gap:13px;margin:21px 0}.tabs button{min-height:90px;padding:17px 20px;gap:15px;border-radius:15px}.tabs b{font-size:18px}.tabs small{font-size:12px}.tabs button>span{width:45px;height:45px;font-size:24px}.legend{gap:7px}.legend span{font-size:11px;padding:5px 9px}}
 @media(prefers-reduced-motion:reduce){.tabs button:hover:not(:disabled),.tabs button:active:not(:disabled){transform:none}}
+
+/* Manager tab retains the dimensional navigation language. */
+.tabs:has(> :nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}.tabs>button:nth-child(4){background:linear-gradient(135deg,#fdf6df,#eae5fa);border-color:#bda5cf}.tabs>button:nth-child(4)[aria-selected="true"]{background:linear-gradient(120deg,#594978,#295e83);color:white}
+@media(max-width:1100px){.tabs:has(> :nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tabs:has(> :nth-child(4)){grid-template-columns:1fr}}
