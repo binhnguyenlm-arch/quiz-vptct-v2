@@ -27,10 +27,21 @@ export function workDayLabel(date:string){
  if(!Number.isFinite(d.getTime()))return date;
  return ['CN','T.Hai','T.Ba','T.Tư','T.Năm','T.Sáu','T.Bảy'][d.getUTCDay()]+'\n'+date.slice(8,10)+'/'+date.slice(5,7);
 }
+export function compareWorkTime(a:{time?:string;place?:string;host?:string},b:{time?:string;place?:string;host?:string}){
+ const rank=(v:typeof a)=>!v.time?.trim()?2:v.place?.trim()&&v.host?.trim()?0:1;
+ return rank(a)-rank(b)||(a.time?.trim()||'99:99').localeCompare(b.time?.trim()||'99:99');
+}
 export function groupWorkDays(rows:WorkItem[]){
  const groups:{date:string;items:WorkItem[]}[]=[];
- for(const item of [...rows].sort((a,b)=>a.work_date.localeCompare(b.work_date)||(a.info.time||'99:99').localeCompare(b.info.time||'99:99')||a.id.localeCompare(b.id))){
+ for(const item of [...rows].sort((a,b)=>a.work_date.localeCompare(b.work_date)||compareWorkTime(a.info,b.info)||a.id.localeCompare(b.id))){
   const last=groups.at(-1);if(last?.date===item.work_date)last.items.push(item);else groups.push({date:item.work_date,items:[item]});
  }
  return groups;
+}
+
+// Presentation-only groups: original tasks remain separate for edits, counts and export.
+export function contentGroups<T>(items:T[],key:(item:T)=>string|null){
+ const groups:T[][]=[],known=new Map<string,T[]>();
+ for(const item of items){const k=key(item);if(k&&known.has(k))known.get(k)!.push(item);else{const group=[item];groups.push(group);if(k)known.set(k,group);}}
+ return groups.flatMap(group=>group.map((item,index)=>({item,first:index===0,count:group.length,group})));
 }
