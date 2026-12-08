@@ -7,3 +7,7 @@
 .taskActions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}.table .taskActions .history{display:inline-flex;margin:0;white-space:nowrap}.table .fieldBadge{display:inline-flex;align-items:center;width:auto;max-width:100%;margin:0;padding:4px 8px;border:1px solid color-mix(in srgb,var(--field-color) 55%,white);border-radius:6px;background:color-mix(in srgb,var(--field-color) 10%,white);color:color-mix(in srgb,var(--field-color) 75%,#173248);font:500 11px/1.4 Arial,sans-serif;text-align:left;box-shadow:none;white-space:normal}.fieldBadge:hover{filter:brightness(.96)}.taskActions button:focus-visible{outline:2px solid #1673aa;outline-offset:2px}@media print{.taskActions{display:none!important}}
 
 .table .completedResult,.table .status[data-state=done]{color:#168044;font-weight:700}
+
+.table .taskActions button:not(.fieldBadge){display:inline-flex;align-items:center;width:auto;margin:0;padding:4px 7px;border:1px solid #c9d5dd;border-radius:5px;background:#f6f9fb;color:#365d74;box-shadow:none;font:400 11px/1.4 Arial,sans-serif;white-space:normal}.taskActions button:disabled{opacity:.55;cursor:wait}
+
+.table [data-rank=cvp]{color:#b71e2c;font-weight:800;font-size:17px}
