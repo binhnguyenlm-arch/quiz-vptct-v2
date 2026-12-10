@@ -11,3 +11,5 @@
 .table .taskActions button:not(.fieldBadge){display:inline-flex;align-items:center;width:auto;margin:0;padding:4px 7px;border:1px solid #c9d5dd;border-radius:5px;background:#f6f9fb;color:#365d74;box-shadow:none;font:400 11px/1.4 Arial,sans-serif;white-space:normal}.taskActions button:disabled{opacity:.55;cursor:wait}
 
 .table [data-rank=cvp]{color:#b71e2c;font-weight:800;font-size:17px}
+
+.groupLabel{display:block;width:fit-content;max-width:100%;padding:3px 7px;margin-bottom:6px;border-radius:5px;background:#eaf3fa;color:#326887;font:500 11px/1.4 Arial,sans-serif}
